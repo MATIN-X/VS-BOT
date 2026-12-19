@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101728">
+  <title>فروشگاه سرویس VPN</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="صفحهٔ اصلی"><span class="brand-mark">V</span><span>فروشگاه سرویس</span></a>
+    <div id="identity" class="identity">ورود امن با تلگرام</div>
+  </header>
+  <main class="shell">
+    <section id="welcome" class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">سرویس‌های اتصال خصوصی</p>
+        <h1>خرید و مدیریت<br>اشتراک در یک‌جا</h1>
+        <p class="muted">با حساب تلگرام وارد شوید تا سفارش‌ها و سرویس‌های خود را ببینید.</p>
+      </div>
+      <div class="login-card">
+        <div class="lock-icon">⌑</div>
+        <h2>ورود به حساب</h2>
+        <p class="muted">ورود فقط از طریق تأیید تلگرام انجام می‌شود.</p>
+        <div id="login-widget" class="login-widget"></div>
+        <p id="login-status" class="status-line" role="status"></p>
+      </div>
+    </section>
+
+    <section id="dashboard" class="dashboard" hidden>
+      <div class="welcome-row">
+        <div><p class="eyebrow">پنل شما</p><h1 id="welcome-title">خوش آمدید</h1></div>
+        <button id="logout" class="button ghost" type="button">خروج امن</button>
+      </div>
+      <div id="channel-notice" class="notice" hidden></div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="shop" type="button">پلن‌ها</button>
+        <button class="tab" data-tab="orders" type="button">سفارش‌ها</button>
+        <button class="tab" data-tab="services" type="button">سرویس‌های من</button>
+        <button class="tab" data-tab="reseller" type="button">نمایندگی</button>
+        <button id="admin-tab" class="tab" data-tab="admin" type="button" hidden>مدیریت</button>
+      </div>
+      <div id="message" class="notice" role="status" hidden></div>
+      <section id="pane-shop" class="pane">
+        <div class="section-heading"><div><p class="eyebrow">انتخاب سرویس</p><h2>پلن‌های فعال</h2></div></div>
+        <div class="checkout-bar">
+          <label>روش پرداخت
+            <select id="payment-method"><option value="manual">کارت‌به‌کارت</option><option value="bale">کیف‌پول بله</option></select>
+          </label>
+          <label>کد تخفیف <span class="optional">اختیاری</span><input id="coupon" maxlength="32" autocomplete="off" placeholder="مثلاً SAVE10"></label>
+        </div>
+        <div id="plans" class="card-grid"></div>
+      </section>
+      <section id="pane-orders" class="pane" hidden><div class="section-heading"><div><p class="eyebrow">سوابق</p><h2>سفارش‌های شما</h2></div></div><div id="orders" class="stack"></div></section>
+      <section id="pane-services" class="pane" hidden><div class="section-heading"><div><p class="eyebrow">دسترسی‌ها</p><h2>سرویس‌های من</h2></div></div><div id="services" class="stack"></div></section>
+      <section id="pane-reseller" class="pane" hidden><div class="section-heading"><div><p class="eyebrow">همکاری فروش</p><h2>درخواست نمایندگی</h2></div></div><div id="reseller-status" class="item-card"></div><div class="actions-row"><button id="reseller-apply" class="button" type="button">درخواست نمایندگی</button></div></section>
+      <section id="pane-admin" class="pane" hidden><div class="section-heading"><div><p class="eyebrow">ویژهٔ کارکنان مالی</p><h2>داشبورد مدیریت</h2></div></div><div id="admin-stats" class="stats-grid"></div><h3>سفارش‌ها</h3><div id="admin-orders" class="stack"></div><h3 class="subheading">درخواست‌های نمایندگی</h3><div id="reseller-apps" class="stack"></div><h3 class="subheading">نمایندگان فعال و تعرفه‌ها</h3><div id="active-resellers" class="stack"></div><h3 class="subheading">درخواست‌های تسویه</h3><div id="reseller-payouts" class="stack"></div></section>
+      <footer class="footnote">برای تأیید شماره یا اتصال کیف‌پول بله، از ربات تلگرام فروشگاه استفاده کنید. <a id="bot-link" href="#" target="_blank" rel="noopener noreferrer" hidden>بازکردن ربات</a></footer>
+    </section>
+  </main>
+  <div id="veil" class="veil" hidden><div class="spinner"></div><span>در حال دریافت اطلاعات…</span></div>
+</body>
+</html>

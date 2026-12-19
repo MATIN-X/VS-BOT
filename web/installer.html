@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer"><title>راه‌اندازی فروشگاه VPN</title>
+  <link rel="stylesheet" href="/installer.css"><script defer src="/installer.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header><span class="mark">V</span><div><p>نصب امن</p><h1>راه‌اندازی فروشگاه VPN</h1></div></header>
+    <div class="intro">این پیوند موقت و یک‌بارمصرف است. برای دسترسی عمومی از HTTPS استفاده کنید؛ پس از بازشدن، توکن از نوار نشانی پاک می‌شود. بعد از ساخت تنظیمات، نصب‌گر متوقف می‌شود.</div>
+    <form id="setup-form">
+      <section><h2>ربات و مالک</h2>
+        <label>توکن ربات تلگرام<input name="bot_token" required autocomplete="off" placeholder="از BotFather"></label>
+        <label>شناسه‌های مالک، جداشده با کاما<input name="admin_ids" required inputmode="numeric" placeholder="123456789"></label>
+        <label>نام کاربری ربات تلگرام<input name="telegram_bot_username" autocomplete="off" placeholder="بدون @"></label>
+      </section>
+      <section><h2>پرداخت و پشتیبانی</h2>
+        <label>دستور پرداخت کارت‌به‌کارت<textarea name="payment_instructions" rows="3" placeholder="اختیاری؛ می‌توانید بعداً تنظیم کنید"></textarea></label>
+        <label>نام صاحب کارت<input name="payment_cardholder" autocomplete="off"></label>
+        <label>توکن ربات بله<input name="bale_bot_token" autocomplete="off" placeholder="اختیاری"></label>
+        <label>Provider token بله<input name="bale_provider_token" autocomplete="off" placeholder="اختیاری"></label>
+        <label>نام کاربری ربات بله<input name="bale_bot_username" autocomplete="off" placeholder="بدون @"></label>
+        <label>نام کاربری پشتیبانی<input name="support_username" autocomplete="off" placeholder="بدون @"></label>
+      </section>
+      <section><h2>امنیت حساب مشتری</h2>
+        <label class="check"><input type="checkbox" name="require_phone" checked> تأیید شمارهٔ contact تلگرام برای خرید لازم باشد</label>
+        <label>شناسهٔ کانال برای قفل عضویت<input name="required_channel_id" placeholder="@channel یا -100…"></label>
+        <label>پیوند کانال<input name="required_channel_url" placeholder="https://t.me/channel"></label>
+      </section>
+      <section><h2>وب‌سایت و Mini App</h2>
+        <label>آدرس Mini App (HTTPS)<input name="mini_app_url" placeholder="https://example.com/miniapp"></label>
+        <label>میزبان وب در حالت polling<input name="web_bind_host" value="127.0.0.1"></label>
+        <label>پورت وب در حالت polling<input name="web_bind_port" type="number" min="1" max="65535" value="8081"></label>
+        <label>تنظیم پنل‌ها به‌صورت JSON<textarea name="panel_configs_json" rows="5" placeholder='{"rebecca":{"type":"rebecca","base_url":"https://panel.example.com","headers":{"Authorization":"Bearer ..."},"options":{"create_user_path":"/api/users","response_link_field":"subscription_url"}}'></textarea></label>
+      </section>
+      <section><h2>روش اجرای ربات</h2>
+        <label>حالت اجرا<select name="bot_mode"><option value="polling">Polling — بدون پورت ورودی ربات</option><option value="webhook">Webhook — مناسب پورت باز ۸۰/۸۴۴۳ با HTTPS</option></select></label>
+        <div id="webhook-fields" hidden>
+          <label>آدرس عمومی webhook با HTTPS<input name="webhook_public_url" placeholder="https://bot.example.com:8443"></label>
+          <label>میزبان listener<input name="webhook_bind_host" value="127.0.0.1" placeholder="reverse proxy: 127.0.0.1 · TLS مستقیم: 0.0.0.0"></label>
+          <label>پورت listener<input name="webhook_bind_port" type="number" min="1" max="65535" value="18081" placeholder="reverse proxy: پورت محلی آزاد · TLS مستقیم: 8443"></label>
+          <label>مسیر گواهی TLS (خالی اگر reverse proxy خاتمه می‌دهد)<input name="webhook_tls_cert_file" placeholder="/etc/letsencrypt/live/domain/fullchain.pem"></label>
+          <label>مسیر کلید TLS<input name="webhook_tls_key_file" placeholder="/etc/letsencrypt/live/domain/privkey.pem"></label>
+        </div>
+      </section>
+      <button class="submit" type="submit">بررسی و ساخت تنظیمات امن</button>
+      <p id="status" role="status" class="status"></p>
+    </form>
+    <footer>نصب‌گر فقط فایل تنظیمات را می‌سازد؛ سرویس باید روی میزبان دارای Python و اجرای ماندگار راه‌اندازی شود.</footer>
+  </main>
+</body>
+</html>

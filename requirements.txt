@@ -1,0 +1,6 @@
+aiogram>=3.15,<4
+aiohttp>=3.9,<4
+aiosqlite>=0.20,<1
+cryptography>=42,<47
+python-dotenv>=1,<2
+
